@@ -35,3 +35,13 @@ The `qr/` folder links to https://hp6673.github.io/aiskills-bizconnecttrivia/:
 - `quiz-qr-sign-letter.pdf` / `.png`: print-ready 8.5×11 in sign that says "Scan to play".
 
 The code uses high error correction, so the center logo doesn't affect scanning. Print it at least 2 cm (about 1 in) wide. Bigger is better for signs people scan from a distance.
+
+## Question bank PDF
+
+`docs/ai-trivia-question-bank.pdf` lists all questions by category, with the correct answers highlighted, fun facts and an answer key. It's handy for reviewing questions or running the quiz out loud.
+
+It's generated from `questions.js`. After you edit questions, rebuild it (needs Node and Playwright):
+
+```bash
+node tools/build-question-bank.js
+```
