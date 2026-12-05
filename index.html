@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AI Trivia Challenge | AI-Skills.work</title>
+  <meta name="description" content="How AI-savvy are you? Take the 5-question AI Trivia Challenge from AI-Skills.work.">
+  <meta name="theme-color" content="#f6f9fc">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI-Skills.work">
+  <meta property="og:title" content="How AI-savvy are you? Take the AI Trivia Challenge">
+  <meta property="og:description" content="5 quick questions about the AI you already use every day. Can you get a perfect score?">
+  <meta property="og:url" content="https://hp6673.github.io/aiskills-bizconnecttrivia/">
+  <meta property="og:image" content="https://hp6673.github.io/aiskills-bizconnecttrivia/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How AI-savvy are you? Take the AI Trivia Challenge">
+  <meta name="twitter:description" content="5 quick questions about the AI you already use every day.">
+  <meta name="twitter:image" content="https://hp6673.github.io/aiskills-bizconnecttrivia/assets/og.png">
+
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/ai-skills-logo.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Brand backdrop: grid + drifting teal triangles from the AI-Skills mark -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="grid"></div>
+    <span class="tri t1"></span><span class="tri t2"></span><span class="tri t3"></span>
+    <span class="tri t4"></span><span class="tri t5"></span>
+  </div>
+
+  <main id="app" class="app" aria-live="polite"></main>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="toast" class="toast" role="status"></div>
+
+  <noscript>
+    <p style="padding:2rem;text-align:center">Please enable JavaScript to play the AI Trivia Challenge.</p>
+  </noscript>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
