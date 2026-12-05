@@ -25,3 +25,13 @@ Then open http://localhost:8000.
 ## Edit questions
 
 In `questions.js`, each question has a `cat` (which must match a category in `ROUND_MIX`), and the first item in its `a` array is the correct answer. Add `hard: true` to show the 🔥 Hard badge.
+
+## QR code
+
+The `qr/` folder links to https://hp6673.github.io/aiskills-bizconnecttrivia/:
+
+- `quiz-qr.png`: 1960px PNG with the AI-Skills mark in the center, for screens, slides and social posts.
+- `quiz-qr.svg`: plain vector version for printers (scales to any size).
+- `quiz-qr-sign-letter.pdf` / `.png`: print-ready 8.5×11 in sign that says "Scan to play".
+
+The code uses high error correction, so the center logo doesn't affect scanning. Print it at least 2 cm (about 1 in) wide. Bigger is better for signs people scan from a distance.
