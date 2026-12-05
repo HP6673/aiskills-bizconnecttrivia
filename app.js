@@ -6,7 +6,7 @@
   const SITE = "https://ai-skills.work/";
   const WEBINAR = "https://webinar.ai-skills.work/";
   const KEYS = ["A", "B", "C", "D"];
-  const STORE = { best: "aisk_trivia_best", seen: "aisk_trivia_seen" };
+  const STORE = { best: "aisk_trivia_best", seen: "aisk_trivia_seen_v2" };
 
   const app = document.getElementById("app");
 
@@ -85,7 +85,7 @@
         <img class="logo-lg tap" src="${LOGO}" alt="AI-Skills" width="250" height="55">
         <p class="eyebrow"><span class="bot" aria-hidden="true">🤖</span>AI Trivia Challenge</p>
         <h1>How <span class="hl">AI-savvy</span> are you?</h1>
-        <p class="lede">5 quick questions about the AI you already use every day. No tech degree required.</p>
+        <p class="lede">5 quick questions about the AI brands and tools you already use. No tech degree required.</p>
         <div class="chips">
           <span class="chip tap">⚡ 5 questions</span>
           <span class="chip tap">⏱️ About 1 min</span>
