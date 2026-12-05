@@ -4,6 +4,7 @@
   const ROUND = 5;
   const LOGO = "assets/ai-skills-logo.webp";
   const SITE = "https://ai-skills.work/";
+  const WEBINAR = "https://webinar.ai-skills.work/";
   const KEYS = ["A", "B", "C", "D"];
   const STORE = { best: "aisk_trivia_best", seen: "aisk_trivia_seen" };
 
@@ -16,6 +17,7 @@
     star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>',
     replay: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.5H8"/></svg>',
     share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>',
     chev: '<svg class="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>'
   };
 
@@ -91,7 +93,13 @@
         </div>
         <button class="btn btn-primary btn-lg" data-action="start">Let's play ${icon.arrow}</button>
         ${best !== null ? `<p class="best">Your best: <b>${best}/${ROUND}</b> 🏆</p>` : ""}
-        <footer class="foot">Brought to you by <a class="tap" href="${SITE}" target="_blank" rel="noopener">AI-Skills.work</a></footer>
+        <footer class="foot">
+          <span>Brought to you by</span>
+          <div class="foot-links">
+            <a class="btn btn-ghost btn-sm" href="${SITE}" target="_blank" rel="noopener">AI-Skills.work ${icon.arrow}</a>
+            <a class="btn btn-ghost btn-sm" href="${WEBINAR}" target="_blank" rel="noopener">${icon.play} Free webinars</a>
+          </div>
+        </footer>
       </section>`);
   }
 
@@ -293,8 +301,11 @@
         <aside class="cta">
           <p class="cta-eyebrow">Ready for the next level?</p>
           <h2>Put AI to work, for real.</h2>
-          <p>AI-Skills offers practical, role-based AI training that helps you and your team use AI on everyday work tasks.</p>
-          <a class="btn btn-teal btn-block" href="${SITE}" target="_blank" rel="noopener">Explore AI-Skills.work ${icon.arrow}</a>
+          <p>Get practical, role-based AI training built around your job, or start free with guides, prompts and live webinars.</p>
+          <div class="cta-actions">
+            <a class="btn btn-teal btn-block" href="${SITE}" target="_blank" rel="noopener">Visit AI-Skills.work ${icon.arrow}</a>
+            <a class="btn btn-outline-light btn-block" href="${WEBINAR}" target="_blank" rel="noopener">${icon.play} Free webinars &amp; guides</a>
+          </div>
         </aside>
 
         <footer class="foot">AI-Skills.work · Practical AI Training for Everyday Work</footer>

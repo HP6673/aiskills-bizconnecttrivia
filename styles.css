@@ -136,6 +136,7 @@ a { color: inherit; }
   padding: 15px 24px;
   min-height: 56px;
   cursor: pointer;
+  text-align: center;
   text-decoration: none;
   touch-action: manipulation;
   user-select: none;
@@ -148,6 +149,7 @@ a { color: inherit; }
 .btn-primary { background: var(--navy); color: #fff; box-shadow: 0 8px 20px -6px rgba(1, 51, 93, .45); }
 .btn-teal { background: var(--teal); color: var(--navy); }
 .btn-ghost { background: #fff; color: var(--navy); border: 2px solid var(--line); }
+.btn-outline-light { background: var(--navy); color: #fff; border: 2px solid rgba(255, 255, 255, .28); }
 .btn-block { width: 100%; }
 .btn-lg { font-size: 18px; min-height: 60px; padding: 16px 34px; }
 
@@ -155,6 +157,7 @@ a { color: inherit; }
   .btn-primary:hover { background: var(--navy-600); }
   .btn-teal:hover { background: #a9e6e2; }
   .btn-ghost:hover { border-color: #c3d2e0; }
+  .btn-outline-light:hover { border-color: var(--teal); background: var(--navy-600); }
   .btn:hover .i-arrow { transform: translateX(3px); }
 }
 
@@ -260,7 +263,15 @@ a { color: inherit; }
   font-size: 13px;
   color: var(--muted);
 }
-.foot a { font-weight: 800; color: var(--navy); text-decoration: none; display: inline-block; }
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.btn-sm { min-height: 44px; padding: 10px 16px; font-size: 14px; }
+.btn-sm svg { width: 17px; height: 17px; }
 
 /* ---------- Quiz screen ---------- */
 .topbar {
@@ -699,6 +710,7 @@ a { color: inherit; }
 }
 .cta h2 { margin: 8px 0 6px; font-size: 24px; line-height: 1.2; letter-spacing: -.02em; }
 .cta p { margin: 0 0 16px; font-size: 15px; line-height: 1.55; color: rgba(255, 255, 255, .82); }
+.cta-actions { display: grid; gap: 10px; }
 .end .foot { padding-top: 6px; text-align: center; }
 
 /* ---------- Toast & confetti ---------- */
@@ -735,6 +747,15 @@ a { color: inherit; }
   .app { padding-top: 32px; padding-bottom: 32px; }
   .logo-sm { height: 30px; }
   .qcard { padding: 26px 26px 28px; }
+}
+
+/* Narrow phones (320-360px wide) */
+@media (max-width: 360px) {
+  .cta { padding: 22px 16px 16px; }
+  .cta-eyebrow { letter-spacing: .14em; }
+  .cta .btn, .actions .btn { font-size: 15.5px; padding-inline: 12px; gap: 6px; }
+  .cta .btn svg, .actions .btn svg { width: 18px; height: 18px; }
+  .foot-links .btn-sm { padding-inline: 13px; }
 }
 
 /* Short phones (e.g. iPhone SE) */
