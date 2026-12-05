@@ -1,4 +1,6 @@
-// AI trivia pool: 30 questions about AI brands and what AI can do. 5 are drawn at random each game.
+// AI trivia pool, grouped by category. Each game draws from every category
+// (see ROUND_MIX in app.js: 1 movie, 2 brands, 2 capabilities), rotates through each
+// category before repeating, and shuffles question and answer order.
 // The first option in `a` is always the correct one; answers are shuffled at runtime.
 window.QUESTIONS = [
   /* ---------- AI brands ---------- */
@@ -183,5 +185,79 @@ window.QUESTIONS = [
     q: "Apps like Suno use AI to create…",
     a: ["Songs, singing included", "Movie tickets", "Spreadsheets", "Weather forecasts"],
     fact: "Describe a style and a topic, like “a country song about my cat,” and it writes the lyrics, music and vocals."
+  },
+
+  /* ---------- AI at the movies (hard) ---------- */
+  {
+    id: 31, cat: "AI at the Movies", hard: true,
+    q: "In the movie \u201cHer\u201d (2013), who is the voice of the AI, Samantha?",
+    a: ["Scarlett Johansson", "Amy Adams", "Rooney Mara", "Olivia Wilde"],
+    fact: "Samantha Morton originally recorded the role. Director Spike Jonze recast it with Johansson after filming wrapped."
+  },
+  {
+    id: 32, cat: "AI at the Movies", hard: true,
+    q: "What is the name of the humanoid AI in \u201cEx Machina\u201d (2014)?",
+    a: ["Ava", "Eve", "Ada", "Joi"],
+    fact: "Alicia Vikander played Ava, and the film beat Star Wars to win the Oscar for Best Visual Effects."
+  },
+  {
+    id: 33, cat: "AI at the Movies", hard: true,
+    q: "In the Terminator films, which company builds Skynet?",
+    a: ["Cyberdyne Systems", "Tyrell Corporation", "Weyland-Yutani", "Omni Consumer Products"],
+    fact: "The others are movie companies too: Tyrell is from Blade Runner, Weyland-Yutani from Alien and OCP from RoboCop."
+  },
+  {
+    id: 34, cat: "AI at the Movies", hard: true,
+    q: "In \u201cBlade Runner\u201d (1982), the artificial humans are called\u2026",
+    a: ["Replicants", "Synths", "Hosts", "Cylons"],
+    fact: "The film is based on Philip K. Dick\u2019s novel \u201cDo Androids Dream of Electric Sheep?\u201d"
+  },
+  {
+    id: 35, cat: "AI at the Movies", hard: true,
+    q: "In Pixar\u2019s \u201cWALL\u00b7E,\u201d what does the robot\u2019s name stand for?",
+    a: ["Waste Allocation Load Lifter: Earth-Class", "World Automated Litter Lifter: Edition", "Waste And Landfill Loader: Electric", "Worldwide Automated Lifting Engine"],
+    fact: "His robot crush has an acronym too: EVE stands for Extraterrestrial Vegetation Evaluator."
+  },
+  {
+    id: 36, cat: "AI at the Movies", hard: true,
+    q: "In \u201cI, Robot\u201d (2004), Will Smith\u2019s detective teams up with a robot named\u2026",
+    a: ["Sonny", "Chappie", "Bishop", "David"],
+    fact: "The film borrows Isaac Asimov\u2019s famous Three Laws of Robotics."
+  },
+  {
+    id: 37, cat: "AI at the Movies", hard: true,
+    q: "Steven Spielberg directed \u201cA.I. Artificial Intelligence\u201d (2001), but which director developed it for years?",
+    a: ["Stanley Kubrick", "Alfred Hitchcock", "Ridley Scott", "James Cameron"],
+    fact: "Kubrick worked on it for years and passed it to Spielberg. It was released two years after Kubrick died in 1999."
+  },
+  {
+    id: 38, cat: "AI at the Movies", hard: true,
+    q: "In \u201cThe Matrix\u201d (1999), what is the name of Morpheus\u2019s ship?",
+    a: ["Nebuchadnezzar", "Nostromo", "Serenity", "Millennium Falcon"],
+    fact: "It\u2019s named after a king of ancient Babylon. Nostromo is from Alien, Serenity from Firefly."
+  },
+  {
+    id: 39, cat: "AI at the Movies", hard: true,
+    q: "In \u201cAvengers: Age of Ultron,\u201d who creates the AI villain Ultron?",
+    a: ["Tony Stark and Bruce Banner", "Hank Pym", "Nick Fury", "Thanos"],
+    fact: "In the original Marvel comics, Ultron was built by Hank Pym, better known as Ant-Man."
+  },
+  {
+    id: 40, cat: "AI at the Movies", hard: true,
+    q: "In \u201cInterstellar\u201d (2014), the robot TARS has adjustable settings for\u2026",
+    a: ["Honesty and humor", "Speed and strength", "Volume and brightness", "Loyalty and fear"],
+    fact: "Early on, Cooper asks TARS to turn its humor setting down from 100% to 75%."
+  },
+  {
+    id: 41, cat: "AI at the Movies", hard: true,
+    q: "The robot Johnny 5 is the star of which 1986 movie?",
+    a: ["Short Circuit", "Flight of the Navigator", "*batteries not included", "D.A.R.Y.L."],
+    fact: "Johnny 5 starts out as military robot \u201cNumber 5\u201d until a lightning strike makes him come alive."
+  },
+  {
+    id: 42, cat: "AI at the Movies", hard: true,
+    q: "In \u201c2001: A Space Odyssey,\u201d what does the computer HAL refuse to open for Dave?",
+    a: ["The pod bay doors", "The airlock", "The cargo hold", "The escape hatch"],
+    fact: "HAL\u2019s reply, \u201cI\u2019m sorry, Dave. I\u2019m afraid I can\u2019t do that,\u201d is one of cinema\u2019s most famous lines."
   }
 ];

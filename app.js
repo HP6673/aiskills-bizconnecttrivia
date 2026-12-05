@@ -1,12 +1,18 @@
 (() => {
   "use strict";
 
-  const ROUND = 5;
+  // Every game: 1 hard movie question, 2 brand questions, 2 capability questions, shuffled.
+  const ROUND_MIX = [
+    { cat: "AI at the Movies", n: 1 },
+    { cat: "AI Brands", n: 2 },
+    { cat: "What AI Can Do", n: 2 }
+  ];
+  const ROUND = ROUND_MIX.reduce((sum, m) => sum + m.n, 0);
   const LOGO = "assets/ai-skills-logo.webp";
   const SITE = "https://ai-skills.work/";
   const WEBINAR = "https://webinar.ai-skills.work/";
   const KEYS = ["A", "B", "C", "D"];
-  const STORE = { best: "aisk_trivia_best", seen: "aisk_trivia_seen_v2" };
+  const STORE = { best: "aisk_trivia_best", seen: "aisk_trivia_seen_v3" };
 
   const app = document.getElementById("app");
 
@@ -54,19 +60,33 @@
   const fmtTime = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
   const restartAnim = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
-  // Pick 5 questions, preferring ones this device hasn't seen recently.
+  // Rotate through each category like a shuffled deck of cards: every question in a
+  // category is dealt once before any repeats. When a deck runs out it's reshuffled,
+  // with the previous game's questions moved to the bottom so they can't repeat back-to-back.
+  function drawFromCategory(cat, n, mem) {
+    const pool = window.QUESTIONS.filter((q) => q.cat === cat);
+    const byId = new Map(pool.map((q) => [q.id, q]));
+    const last = (mem.last[cat] || []).filter((id) => byId.has(id));
+    let deck = (mem.decks[cat] || []).filter((id) => byId.has(id));
+    const picked = [];
+    while (picked.length < Math.min(n, pool.length)) {
+      if (!deck.length) {
+        const rest = pool.map((q) => q.id).filter((id) => !picked.includes(id));
+        deck = shuffle(rest.filter((id) => !last.includes(id))).concat(shuffle(rest.filter((id) => last.includes(id))));
+      }
+      picked.push(deck.shift());
+    }
+    mem.decks[cat] = deck;
+    mem.last[cat] = picked;
+    return picked.map((id) => byId.get(id));
+  }
+
   function drawQuestions() {
-    const all = window.QUESTIONS;
-    let seen = store.get(STORE.seen, []);
-    if (!Array.isArray(seen)) seen = [];
-    const fresh = shuffle(all.filter((q) => !seen.includes(q.id)));
-    const stale = shuffle(all.filter((q) => seen.includes(q.id)));
-    const chosen = fresh.concat(stale).slice(0, ROUND);
-    const ids = chosen.map((q) => q.id);
-    seen = fresh.length >= ROUND ? seen.concat(ids) : ids;
-    if (seen.length >= all.length) seen = ids;
-    store.set(STORE.seen, seen);
-    return chosen.map((q) => ({
+    let mem = store.get(STORE.seen, null);
+    if (!mem || typeof mem !== "object" || !mem.decks || !mem.last) mem = { decks: {}, last: {} };
+    const chosen = ROUND_MIX.flatMap((m) => drawFromCategory(m.cat, m.n, mem));
+    store.set(STORE.seen, mem);
+    return shuffle(chosen).map((q) => ({
       ...q,
       opts: shuffle(q.a.map((text, i) => ({ text, ok: i === 0 })))
     }));
@@ -85,10 +105,11 @@
         <img class="logo-lg tap" src="${LOGO}" alt="AI-Skills" width="250" height="55">
         <p class="eyebrow"><span class="bot" aria-hidden="true">🤖</span>AI Trivia Challenge</p>
         <h1>How <span class="hl">AI-savvy</span> are you?</h1>
-        <p class="lede">5 quick questions about the AI brands and tools you already use. No tech degree required.</p>
+        <p class="lede">5 quick questions on the AI you already use, with one tough movie question thrown in.</p>
         <div class="chips">
-          <span class="chip tap">⚡ 5 questions</span>
-          <span class="chip tap">⏱️ About 1 min</span>
+          <span class="chip tap">🏷️ 2 AI brands</span>
+          <span class="chip tap">⚡ 2 AI capabilities</span>
+          <span class="chip tap">🎬 1 hard movie</span>
           <span class="chip tap">🎲 New mix every game</span>
         </div>
         <button class="btn btn-primary btn-lg" data-action="start">Let's play ${icon.arrow}</button>
@@ -144,7 +165,10 @@
           <span id="streak">${streakBadge()}</span>
         </div>
         <article class="qcard">
-          <span class="qtag">${q.cat}</span>
+          <div class="qtags">
+            <span class="qtag">${q.cat}</span>
+            ${q.hard ? `<span class="qhard">🔥 Hard</span>` : ""}
+          </div>
           <h2 class="qtext" tabindex="-1">${q.q}</h2>
         </article>
         <div class="answers" role="group" aria-label="Answer choices">

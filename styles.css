@@ -384,6 +384,19 @@ a { color: inherit; }
   letter-spacing: .1em;
   text-transform: uppercase;
 }
+.qtags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.qhard {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #fff4e0;
+  color: #a35a00;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  animation: bump .4s var(--spring) .15s both;
+}
 .qtext {
   margin: 12px 0 0;
   font-size: clamp(21px, 5.6vw, 26px);
@@ -756,6 +769,7 @@ a { color: inherit; }
   .cta .btn, .actions .btn { font-size: 15.5px; padding-inline: 12px; gap: 6px; }
   .cta .btn svg, .actions .btn svg { width: 18px; height: 18px; }
   .foot-links .btn-sm { padding-inline: 13px; }
+  .qtag, .qhard { font-size: 11px; letter-spacing: .05em; padding-inline: 9px; }
 }
 
 /* Short phones (e.g. iPhone SE) */

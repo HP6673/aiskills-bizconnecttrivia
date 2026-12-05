@@ -1,6 +1,16 @@
 # AI Trivia Challenge · AI-Skills.work
 
-A mobile-first, 5-question AI trivia quiz with AI-Skills.work branding. Each game draws 5 questions at random from a pool of 30 about AI brands and what AI can do (in `questions.js`), shuffles the answers, and prefers questions this device hasn't seen yet.
+A mobile-first, 5-question AI trivia quiz with AI-Skills.work branding.
+
+Every game has the same mix, in random order:
+
+| Category | Per game | Pool |
+| --- | --- | --- |
+| AI at the Movies (hard) | 1 | 12 |
+| AI Brands | 2 | 16 |
+| What AI Can Do | 2 | 14 |
+
+Each category rotates like a shuffled deck: on a given device, every question in a category is shown once before any repeat, and nothing repeats in back-to-back games. Answer order is shuffled every time. To change the mix, edit `ROUND_MIX` at the top of `app.js`.
 
 It's a static site with no build step: `index.html`, `styles.css`, `app.js` and `questions.js`, plus `assets/` (logo, favicon, brand font, share image).
 
@@ -14,4 +24,4 @@ Then open http://localhost:8000.
 
 ## Edit questions
 
-In `questions.js`, the first item in each question's `a` array is the correct answer. The order is shuffled when the game runs.
+In `questions.js`, each question has a `cat` (which must match a category in `ROUND_MIX`), and the first item in its `a` array is the correct answer. Add `hard: true` to show the 🔥 Hard badge.
