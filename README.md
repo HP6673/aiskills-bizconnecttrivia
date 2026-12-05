@@ -36,23 +36,28 @@ The `qr/` folder links to https://hp6673.github.io/aiskills-bizconnecttrivia/:
 
 The code uses high error correction, so the center logo doesn't affect scanning. Print it at least 2 cm (about 1 in) wide. Bigger is better for signs people scan from a distance.
 
-## Promo video (Instagram Reel)
+## Promo videos (Instagram Reels)
 
-The `promo/` folder has a 20-second Reel inviting Biz Connect attendees to come play. It uses the site's backdrop (grid plus drifting teal triangles) and its animations: a hook, the headline and chips, a sample question answered correctly with confetti, a 5/5 "AI Genius" result, then the QR code to play.
+The `promo/` folder has two Reels inviting Biz Connect attendees to come play. Both are 1080×1920 (9:16), 30 fps, H.264 + AAC, use the site's backdrop (grid plus drifting teal triangles), and end on the QR code to play.
 
-- `bizconnect-trivia-reel.mp4`: 1080×1920 (9:16), 30 fps, H.264 + AAC, with an original synthesized music track (royalty-free, about −14 LUFS).
-- `bizconnect-trivia-reel-silent.mp4`: the same video with no audio, for adding a song from Instagram's music library.
-- `bizconnect-trivia-reel-cover.jpg`: cover frame. The text sits inside the 3:4 area Instagram shows on the profile grid.
+| Reel | Length | Style |
+| --- | --- | --- |
+| `bizconnect-trivia-reel.mp4` | 20 s | The site's own animations: a hook, the headline and chips, a sample question answered correctly with confetti, a 5/5 "AI Genius" result, then the QR code. |
+| `bizconnect-trivia-reel-kinetic.mp4` | 18 s | Kinetic type: one big word at a time blurs into focus on the beat ("hey… Biz Connect… think you know AI? prove it."), a quick quiz cameo, then the logo and QR code. |
 
-Text stays out of the areas Instagram covers: the top bar, the caption and audio area at the bottom, and the buttons down the right side. Open `promo/reel.html?safe=1` in a browser to see those zones.
+Each has a `-silent.mp4` copy with no audio (for adding a song from Instagram's music library) and a `-cover.jpg` cover frame whose text sits inside the 3:4 area shown on the profile grid. The music is original and synthesized (royalty-free, about −14 LUFS).
 
-To edit: change `promo/reel.html` (every element's timing is its `--t` value in seconds), open it in a browser to watch a looping preview, then rebuild:
+Text stays out of the areas Instagram covers: the top bar, the caption and audio area at the bottom, and the buttons down the right side. Add `?safe=1` to either page's URL in a browser to see those zones.
+
+To edit: change `promo/reel.html` (each element's timing is its `--t` value in seconds) or the `SCRIPT` list in `promo/reel-kinetic.html`, open the page in a browser to watch a looping preview, then rebuild. For the first reel:
 
 ```bash
 python3 promo/music.py /tmp/music_raw.wav
 ffmpeg -y -i /tmp/music_raw.wav -af loudnorm=I=-14:TP=-1.5:LRA=7 -ar 48000 /tmp/music.wav
-node promo/render.mjs promo/bizconnect-trivia-reel-silent.mp4
+node promo/render.mjs promo/reel.html promo/bizconnect-trivia-reel-silent.mp4
 ffmpeg -y -i promo/bizconnect-trivia-reel-silent.mp4 -i /tmp/music.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart promo/bizconnect-trivia-reel.mp4
 ```
+
+For the kinetic reel, use `promo/music_kinetic.py`, `promo/reel-kinetic.html` and the `bizconnect-trivia-reel-kinetic` file names in the same four steps.
 
 Rendering needs Node with Playwright (Chromium), ffmpeg, and Python with numpy.

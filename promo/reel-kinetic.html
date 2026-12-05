@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biz Connect AI Trivia · Kinetic type reel source</title>
+<!--
+  Second Instagram Reel (1080x1920, 9:16, 18 s): kinetic typography.
+  One big word at a time blurs into focus, cut to a 120 BPM beat, over the site's backdrop.
+  The stage is 432x768 CSS px, captured at deviceScaleFactor 2.5.
+  Edit the SCRIPT array near the bottom to change words and timings.
+  Open in a browser for a looping preview; add ?safe=1 to see Instagram's UI safe zones.
+-->
+<style>
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../assets/plus-jakarta-sans.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: block;
+}
+:root {
+  --navy: #01335d;
+  --navy-500: #175a92;
+  --teal: #94ded9;
+  --teal-strong: #3fbdb2;
+  --teal-50: #e9f8f6;
+  --bg: #f6f9fc;
+  --ink: #0b1b2b;
+  --muted: #5a6b7d;
+  --line: #e0e8f0;
+  --gold: #f5b83d;
+  --shadow-sm: 0 1px 2px rgba(1, 51, 93, .06);
+  --shadow: 0 1px 2px rgba(1, 51, 93, .05), 0 10px 30px -8px rgba(1, 51, 93, .14);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --safe-top: 104px;
+  --safe-bottom: 176px;
+  --safe-x: 40px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: #0b1b2b; }
+body {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+body.capture { display: block; min-height: 0; }
+img { display: block; max-width: 100%; }
+
+.stage { position: relative; width: 432px; height: 768px; overflow: hidden; background: var(--bg); }
+
+/* ---------- Backdrop: the site's grid + drifting triangles, plus a soft moving glow ---------- */
+.backdrop { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  animation: glow 18s ease-in-out infinite alternate;
+}
+.glow.g1 { width: 420px; height: 420px; left: -160px; bottom: -120px; background: radial-gradient(circle, rgba(148, 222, 217, .55), transparent 65%); }
+.glow.g2 { width: 360px; height: 360px; right: -140px; top: -120px; background: radial-gradient(circle, rgba(255, 255, 255, .95), transparent 65%); animation-delay: -6s; }
+@keyframes glow { to { transform: translate(60px, -90px) scale(1.15); } }
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(1, 51, 93, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(1, 51, 93, .055) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 10%, transparent 75%);
+  mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 10%, transparent 75%);
+}
+.tri {
+  position: absolute;
+  width: var(--s, 48px);
+  aspect-ratio: 1 / .87;
+  background: var(--teal);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  opacity: var(--o, .5);
+  animation: drift var(--d, 12s) ease-in-out infinite alternate;
+}
+.t1 { --s: 54px; --o: .55; --d: 11s; top: 7%; left: -14px; }
+.t2 { --s: 26px; --o: .7; --d: 9s; top: 16%; right: 9%; animation-delay: -3s; }
+.t3 { --s: 34px; --o: .45; --d: 13s; bottom: 22%; left: 5%; animation-delay: -6s; }
+.t4 { --s: 92px; --o: .35; --d: 15s; bottom: -18px; right: -22px; animation-delay: -2s; }
+.t5 { --s: 20px; --o: .6; --d: 10s; top: 52%; right: 3%; animation-delay: -5s; }
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(10px, -18px, 0) rotate(14deg); }
+}
+
+/* ---------- Kinetic cards: each blurs in, pushes in slowly, blurs out ---------- */
+.card {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: var(--safe-top) var(--safe-x) var(--safe-bottom);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  animation:
+    cardIn .26s cubic-bezier(.15, .85, .25, 1) var(--in) both,
+    cardOut .14s cubic-bezier(.5, 0, .9, .4) var(--outAt) forwards;
+}
+.card.hold { animation: cardIn .3s cubic-bezier(.15, .85, .25, 1) var(--in) both; }
+@keyframes cardIn {
+  from { opacity: 0; filter: blur(16px); transform: scale(1.22); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+@keyframes cardOut { to { opacity: 0; filter: blur(12px); transform: scale(.88); } }
+.push { display: flex; flex-direction: column; align-items: center; animation: push var(--dur) linear var(--in) both; }
+@keyframes push { from { transform: scale(1); } to { transform: scale(1.06); } }
+
+.word {
+  margin: 0;
+  font-size: var(--fs, 88px);
+  font-weight: 800;
+  line-height: .98;
+  letter-spacing: -.045em;
+  color: var(--navy);
+}
+.sub {
+  margin: 10px 0 0;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--muted);
+}
+.small { font-size: 40px; font-weight: 700; letter-spacing: -.02em; color: var(--muted); display: block; margin-bottom: 6px; }
+.hl {
+  white-space: nowrap;
+  background: linear-gradient(transparent 62%, var(--teal) 62%, var(--teal) 92%, transparent 92%) no-repeat 0 0 / 0% 100%;
+  padding: 0 .04em;
+  animation: swipe .35s var(--ease) var(--t) forwards;
+}
+@keyframes swipe { to { background-size: 100% 100%; } }
+.emo { display: block; font-size: 60px; line-height: 1; margin-bottom: 14px; animation: pop .5s var(--spring) var(--t) both; }
+.wave { display: inline-block; transform-origin: 70% 80%; animation: wave 1.2s ease-in-out var(--t) 1; }
+@keyframes wave {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(16deg); }
+  30% { transform: rotate(-8deg); }
+  45% { transform: rotate(14deg); }
+  60% { transform: rotate(-4deg); }
+  75% { transform: rotate(10deg); }
+}
+@keyframes pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: none; } }
+@keyframes up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.pop { animation: pop .5s var(--spring) var(--t) both; }
+.up { animation: up .45s var(--ease) var(--t) both; }
+/* The brand's teal triangle used as punctuation */
+.dot {
+  display: inline-block;
+  width: .36em;
+  aspect-ratio: 1 / .87;
+  margin-left: .05em;
+  background: var(--teal-strong);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  animation: drop .45s var(--spring) var(--t) both;
+}
+@keyframes drop { from { opacity: 0; transform: translateY(-90px) rotate(-40deg); } to { opacity: 1; transform: none; } }
+
+/* ---------- Quiz cameo (same look as the site) ---------- */
+.cameo { width: 100%; text-align: left; }
+.qcard {
+  position: relative;
+  overflow: hidden;
+  padding: 20px 20px 22px;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.qcard::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 22px;
+  width: 30px;
+  aspect-ratio: 1 / .87;
+  background: var(--teal);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.qtag { display: inline-block; padding: 5px 11px; border-radius: 999px; background: var(--teal-50); color: var(--navy); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.qtext { margin: 12px 0 0; font-size: 25px; font-weight: 800; line-height: 1.25; letter-spacing: -.015em; color: var(--navy); }
+.answers { display: grid; gap: 8px; margin-top: 14px; }
+.ans {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: 2px solid var(--line);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  font-size: 17px;
+  font-weight: 650;
+}
+.ans.in { animation: up .35s var(--ease) var(--t) both; }
+.ans.dim { animation: up .35s var(--ease) var(--t) both, dim .3s var(--ease) var(--t2) forwards; }
+@keyframes dim { to { opacity: .45; } }
+.ans.win {
+  animation:
+    up .35s var(--ease) var(--t) both,
+    press .22s var(--ease) calc(var(--t2) - .12s),
+    win .3s var(--ease) var(--t2) forwards,
+    winPop .34s var(--spring) calc(var(--t2) + .08s);
+}
+@keyframes press { 0%, 100% { transform: scale(1); } 45% { transform: scale(.94); } }
+@keyframes win { to { border-color: var(--teal-strong); background-color: var(--teal-50); } }
+@keyframes winPop { 0% { transform: scale(.97); } 50% { transform: scale(1.035); } 100% { transform: scale(1); } }
+.key { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); font-size: 14px; font-weight: 800; color: var(--navy); }
+.ans.win .key { animation: keyWin .25s var(--ease) var(--t2) forwards; }
+@keyframes keyWin { to { background: var(--teal-strong); border-color: transparent; color: #fff; } }
+.label { flex: 1; }
+.mark { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--teal-strong); color: #fff; opacity: 0; transform: scale(.3); animation: markIn .32s var(--spring) calc(var(--t2) + .05s) forwards; }
+.mark svg { width: 16px; height: 16px; }
+@keyframes markIn { to { opacity: 1; transform: scale(1); } }
+.ripple { position: absolute; border-radius: 50%; background: currentColor; opacity: 0; transform: scale(0); animation: ripple .5s var(--ease) var(--t) both; }
+@keyframes ripple { 0% { transform: scale(0); opacity: .25; } 100% { transform: scale(1); opacity: 0; } }
+.finger {
+  position: absolute;
+  z-index: 5;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  border-radius: 50%;
+  background: rgba(1, 51, 93, .16);
+  border: 3px solid rgba(255, 255, 255, .95);
+  box-shadow: 0 6px 18px -4px rgba(1, 51, 93, .45);
+  opacity: 0;
+  animation: finger 1s var(--ease) var(--t) both;
+}
+@keyframes finger {
+  0% { opacity: 0; transform: scale(1.6); }
+  30% { opacity: 1; transform: scale(1); }
+  45% { opacity: 1; transform: scale(.78); }
+  62% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+/* ---------- 5/5 ring ---------- */
+.ring { position: relative; width: 290px; height: 290px; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 16; }
+.ring .track { stroke: var(--line); }
+.ring .bar { stroke: url(#ringGrad); stroke-linecap: round; stroke-dasharray: 816.8; stroke-dashoffset: 816.8; animation: ringFill .8s var(--ease) var(--t) forwards; }
+@keyframes ringFill { to { stroke-dashoffset: 0; } }
+.ring .word { position: absolute; inset: 0; display: grid; place-items: center; }
+.trophy { position: absolute; top: -26px; right: 4px; font-size: 64px; line-height: 1; animation: trophy .55s var(--spring) var(--t) both; }
+@keyframes trophy { from { opacity: 0; transform: scale(.2) rotate(-30deg); } to { opacity: 1; transform: rotate(12deg); } }
+
+/* ---------- End card ---------- */
+.end-logo { width: 190px; height: auto; animation: logoUp .7s var(--ease) var(--t) both; }
+@keyframes logoUp { from { transform: translateY(var(--dy, 0)) scale(1.45); } to { transform: none; } }
+.where {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 16px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 20px -8px rgba(1, 51, 93, .5);
+}
+.qr-wrap { position: relative; margin-top: 22px; }
+.qr-card { position: relative; padding: 16px 16px 28px; border-radius: 24px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.qr-card::after { content: ""; position: absolute; top: -1px; right: 26px; width: 30px; aspect-ratio: 1 / .87; background: var(--teal); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.qr-card img { width: 176px; height: 176px; image-rendering: pixelated; }
+.corner { position: absolute; width: 26px; height: 26px; border: 4px solid var(--teal-strong); animation: corner 1s ease-in-out infinite; }
+.corner.tl { top: -8px; left: -8px; border-right: 0; border-bottom: 0; border-top-left-radius: 14px; --x: -4px; --y: -4px; }
+.corner.tr { top: -8px; right: -8px; border-left: 0; border-bottom: 0; border-top-right-radius: 14px; --x: 4px; --y: -4px; }
+.corner.bl { bottom: -8px; left: -8px; border-right: 0; border-top: 0; border-bottom-left-radius: 14px; --x: -4px; --y: 4px; }
+.corner.br { bottom: -8px; right: -8px; border-left: 0; border-top: 0; border-bottom-right-radius: 14px; --x: 4px; --y: 4px; }
+@keyframes corner { 50% { transform: translate(var(--x), var(--y)); } }
+.scan { position: absolute; left: 50%; bottom: -22px; translate: -50% 0; white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; font-weight: 800; background: var(--navy); color: #fff; box-shadow: 0 8px 20px -6px rgba(1, 51, 93, .45); min-height: 48px; padding: 10px 22px; font-size: 18px; animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.05); } }
+.url { margin: 36px 0 0; font-size: 14px; font-weight: 700; color: var(--navy-500); }
+
+#confetti { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 10; pointer-events: none; }
+.safe { display: none; }
+.show-safe .safe {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background:
+    linear-gradient(rgba(255, 0, 80, .22), rgba(255, 0, 80, .22)) top / 100% var(--safe-top) no-repeat,
+    linear-gradient(rgba(255, 0, 80, .22), rgba(255, 0, 80, .22)) bottom / 100% var(--safe-bottom) no-repeat,
+    linear-gradient(rgba(255, 140, 0, .25), rgba(255, 140, 0, .25)) right 0 top 400px / 52px 260px no-repeat;
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <div class="backdrop" aria-hidden="true">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="grid"></div>
+    <span class="tri t1"></span><span class="tri t2"></span><span class="tri t3"></span>
+    <span class="tri t4"></span><span class="tri t5"></span>
+  </div>
+  <div id="cards"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="safe"></div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const DURATION = 18;
+  const params = new URLSearchParams(location.search);
+  const CAPTURE = params.has("capture");
+  if (CAPTURE) document.body.classList.add("capture");
+  if (params.has("safe")) document.body.classList.add("show-safe");
+
+  const LOGO = "../assets/ai-skills-logo.webp";
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const w = (text, fs) => `<p class="word" style="--fs:${fs}px">${text}</p>`;
+
+  // Every card starts at t (seconds) and ends where the next one starts.
+  // 120 BPM: words land on the 8th notes (0.25 s).
+  const SCRIPT = [
+    { t: 0.00, html: w("hey", 104) },
+    { t: 0.50, html: `<span class="emo" style="--t:.62s"><span class="wave" style="--t:.8s">👋</span></span>` +
+                     w(`Biz<br><span class="hl" style="--t:.85s">Connect</span>`, 80) },
+    { t: 2.00, html: w("think", 92) },
+    { t: 2.25, html: w("you", 92) },
+    { t: 2.50, html: w("know", 92) },
+    { t: 2.75, html: `<span class="emo" style="--t:3.0s">🤔</span>` + w(`<span class="hl" style="--t:2.9s">AI?</span>`, 128) },
+    { t: 3.50, html: w("prove", 100) },
+    { t: 3.75, html: w(`it<span class="dot" style="--t:3.85s"></span>`, 136) },
+    { t: 4.50, html: w("5", 220) + `<p class="sub">questions</p>` },
+    { t: 5.50, html: w("1", 220) + `<p class="sub">minute</p>` },
+    { t: 6.50, html: w("no", 160) + `<p class="sub">sign-up</p>` },
+    { t: 7.50, html: `
+      <div class="cameo">
+        <article class="qcard up" style="--t:7.5s">
+          <span class="qtag">AI Brands</span>
+          <h2 class="qtext">Which company created ChatGPT?</h2>
+        </article>
+        <div class="answers" style="--t2:8.5s">
+          <div class="ans dim" style="--t:7.62s"><span class="key">A</span><span class="label">Google</span></div>
+          <div class="ans win" id="winAns" style="--t:7.68s">
+            <span class="key">B</span><span class="label">OpenAI</span><span class="mark">${CHECK}</span>
+            <span class="ripple" style="--t:8.4s; color:var(--teal-strong); width:760px; height:760px; left:-225px; top:-352px"></span>
+            <span class="finger" style="--t:8.1s; left:44%; top:50%"></span>
+          </div>
+          <div class="ans dim" style="--t:7.74s"><span class="key">C</span><span class="label">Apple</span></div>
+          <div class="ans dim" style="--t:7.8s"><span class="key">D</span><span class="label">Meta</span></div>
+        </div>
+      </div>` },
+    { t: 10.00, html: w("can", 100) },
+    { t: 10.25, html: w("you", 100) },
+    { t: 10.50, html: `
+      <div class="ring">
+        <svg viewBox="0 0 290 290" aria-hidden="true">
+          <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3fbdb2"/><stop offset="100%" stop-color="#01335d"/></linearGradient></defs>
+          <circle class="track" cx="145" cy="145" r="130"/>
+          <circle class="bar" cx="145" cy="145" r="130" style="--t:10.6s"/>
+        </svg>
+        ${w("5/5?", 96)}
+        <span class="trophy" style="--t:11.4s">🏆</span>
+      </div>` },
+    { t: 12.00, html: w("come", 104) },
+    { t: 12.25, html: w("play", 104) },
+    { t: 12.50, html: w(`<span class="hl" style="--t:12.62s">AI</span><br>Trivia`, 104) },
+    { t: 13.25, html: `<span class="emo" style="--t:13.35s">📍</span><span class="small">at</span>` + w(`Biz<br><span class="hl" style="--t:13.45s">Connect</span>`, 80) },
+    { t: 14.00, hold: true, html: `
+      <img class="end-logo" id="endLogo" style="--t:14.75s" src="${LOGO}" alt="AI-Skills">
+      <span class="where pop" style="--t:15.0s">🤖 AI Trivia Challenge</span>
+      <div class="qr-wrap pop" style="--t:15.1s">
+        <div class="qr-card"><img src="../qr/quiz-qr.png" alt="QR code to play the AI Trivia Challenge"></div>
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+        <div class="scan pop" style="--t:15.4s"><div class="btn">📱 Scan to play</div></div>
+      </div>
+      <p class="url up" style="--t:15.6s">hp6673.github.io/aiskills-bizconnecttrivia</p>` }
+  ];
+
+  const host = document.getElementById("cards");
+  SCRIPT.forEach((c, i) => {
+    const end = c.hold ? DURATION : SCRIPT[i + 1].t;
+    const card = document.createElement("section");
+    card.className = "card" + (c.hold ? " hold" : "");
+    card.style.cssText = `--in:${c.t}s; --outAt:${(end - 0.14).toFixed(2)}s; --dur:${(end - c.t).toFixed(2)}s`;
+    card.innerHTML = c.hold ? c.html : `<div class="push">${c.html}</div>`;
+    host.appendChild(card);
+  });
+
+  // End card: the logo starts big in the middle of the safe area, then rises to make room for the QR code.
+  const logo = document.getElementById("endLogo");
+  const placeLogo = () => {
+    const safeMid = (104 + (768 - 176)) / 2;
+    logo.style.setProperty("--dy", `${(safeMid - (logo.offsetTop + logo.offsetHeight / 2)).toFixed(1)}px`);
+  };
+
+  /* ---------- Deterministic confetti (same look as the site) ---------- */
+  const W = 432, H = 768, DPR = 2.5;
+  const canvas = document.getElementById("confetti");
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  const ctx = canvas.getContext("2d");
+  const COLORS = ["#01335d", "#94ded9", "#3fbdb2", "#175a92", "#f5b83d"];
+  function rng(seed) {
+    return () => {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const parts = [];
+  function burst(t0, x, y, n, angle, spread, speed, seed) {
+    const r = rng(seed);
+    for (let i = 0; i < n; i++) {
+      const a = angle + (r() - 0.5) * spread;
+      const v = speed * (0.55 + r() * 0.6);
+      parts.push({
+        t0, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+        rot: r() * Math.PI * 2, vr: (r() - 0.5) * 0.35,
+        size: 6 + r() * 6, color: COLORS[Math.floor(r() * COLORS.length)],
+        tri: r() < 0.4, ttl: 70 + r() * 50
+      });
+    }
+  }
+  function drawConfetti(t) {
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    for (const p of parts) {
+      if (t < p.t0) continue;
+      const steps = Math.floor((t - p.t0) * 60);
+      if (steps >= p.ttl) continue;
+      let { x, y, vx, vy, rot } = p;
+      for (let s = 0; s < steps; s++) { vy += 0.22; vx *= 0.985; vy *= 0.985; x += vx; y += vy; rot += p.vr; }
+      if (y > H + 40) continue;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - Math.max(0, steps - p.ttl * 0.7) / (p.ttl * 0.3));
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+      ctx.fillStyle = p.color;
+      if (p.tri) {
+        ctx.beginPath();
+        ctx.moveTo(-p.size / 2, -p.size * 0.43);
+        ctx.lineTo(p.size / 2, -p.size * 0.43);
+        ctx.lineTo(0, p.size * 0.43);
+        ctx.closePath();
+        ctx.fill();
+      } else {
+        ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+      }
+      ctx.restore();
+    }
+  }
+
+  let anims = null;
+  function setT(t) {
+    if (!anims) anims = document.getAnimations();
+    for (const a of anims) { a.pause(); a.currentTime = t * 1000; }
+    drawConfetti(t);
+  }
+  window.setT = setT;
+  window.DURATION = DURATION;
+
+  window.ready = (async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
+    placeLogo();
+    // Correct answer: burst from the right of "OpenAI" (offset* ignores transforms).
+    const win = document.getElementById("winAns");
+    let y = 0, el = win;
+    while (el && el !== document.getElementById("stage")) { y += el.offsetTop; el = el.offsetParent; }
+    burst(8.5, 40 + win.offsetWidth * 0.85, y + win.offsetHeight / 2, 30, -Math.PI / 2, Math.PI * 1.6, 7, 11);
+    // The drop ("come play", 12 s): cannons from both sides.
+    burst(12.0, 0, H * 0.75, 60, -Math.PI / 3, 0.9, 17, 21);
+    burst(12.0, W, H * 0.75, 60, -Math.PI * 2 / 3, 0.9, 17, 22);
+    // QR card lands (15.1 s): pops on both sides, then a light rain.
+    burst(15.1, 60, 440, 22, -Math.PI / 2, Math.PI * 1.4, 7.5, 41);
+    burst(15.1, 372, 440, 22, -Math.PI / 2, Math.PI * 1.4, 7.5, 42);
+    const rain = rng(31);
+    for (let i = 0; i < 40; i++) burst(14.0 + rain() * 0.3, rain() * W, -10, 1, Math.PI / 2, 0.6, 4, 100 + i);
+    setT(0);
+  })();
+
+  if (!CAPTURE) {
+    window.ready.then(() => {
+      const t0 = performance.now();
+      const loop = (now) => { setT(((now - t0) / 1000) % DURATION); requestAnimationFrame(loop); };
+      requestAnimationFrame(loop);
+    });
+  }
+})();
+</script>
+</body>
+</html>

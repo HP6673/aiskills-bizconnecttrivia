@@ -1,5 +1,6 @@
-// Renders reel.html to a 1080x1920 30 fps H.264 MP4 for Instagram Reels.
-// Usage: node promo/render.mjs [out.mp4] [audio.wav]
+// Renders a reel page to a 1080x1920 30 fps H.264 MP4 for Instagram Reels.
+// Usage: node promo/render.mjs <page.html> <out.mp4> [audio.wav]
+//   e.g. node promo/render.mjs promo/reel.html promo/bizconnect-trivia-reel-silent.mp4
 // Needs Playwright (Chromium) and ffmpeg on PATH.
 import { createRequire } from "node:module";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -8,13 +9,14 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 import path from "node:path";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const out = path.resolve(process.argv[2] || path.join(here, "bizconnect-trivia-reel.mp4"));
-const audio = process.argv[3] ? path.resolve(process.argv[3]) : null;
+const src = path.resolve(process.argv[2] || path.join(here, "reel.html"));
+const out = path.resolve(process.argv[3] || path.join(here, "bizconnect-trivia-reel-silent.mp4"));
+const audio = process.argv[4] ? path.resolve(process.argv[4]) : null;
 const FPS = 30;
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5 });
-await page.goto(pathToFileURL(path.join(here, "reel.html")).href + "?capture=1");
+await page.goto(pathToFileURL(src).href + "?capture=1");
 await page.evaluate(() => window.ready);
 const duration = await page.evaluate(() => window.DURATION);
 const frames = Math.round(duration * FPS);
