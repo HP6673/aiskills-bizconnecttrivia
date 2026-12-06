@@ -14,6 +14,22 @@ Each category rotates like a shuffled deck: on a given device, every question in
 
 It's a static site with no build step: `index.html`, `styles.css`, `app.js` and `questions.js`, plus `assets/` (logo, favicon, brand font, share image).
 
+## "Can you beat the bot?" demos (`/1/`)
+
+A second, separate experience lives in `1/` and is served at https://hp6673.github.io/aiskills-bizconnecttrivia/1/. It's 5 mini games showing everyday business tasks AI can automate. In each one you do the task yourself against a clock, tap the AI button, watch a 2-3 second "AI is on it" spinner, and then see the AI's result:
+
+| Task | You do | AI shows |
+| --- | --- | --- |
+| The Upset Customer | Type a reply to an email about a broken order | A full reply draft |
+| Inbox Overload | Label 6 messages Urgent / Lead / Support / Junk | The inbox sorted, ranked and scored against your picks |
+| Paperwork Pileup | Copy 4 fields from an invoice | All fields plus extras, with your answers checked |
+| Meeting Mayhem | List the to-dos from a team chat | A recap, owners and due dates, and which to-dos you caught |
+| Post It, Now! | Write an Instagram caption | A caption with swappable opening lines |
+
+Each task ends with a You vs. AI scoreboard and a badge. After all 5, a report card estimates how much time these tasks take in a typical week at your pace.
+
+The AI results are pre-written, so nothing is sent anywhere and it works offline. To change the wording, scenarios or AI answers, edit `1/demos.js`. The page logic is in `1/app.js` and the styles in `1/styles.css`. It uses the shared files in `assets/` through `../assets/`. To move it to the site root later, move the 4 files up a level and change `../assets/` to `assets/` in `index.html`, `styles.css` and `app.js`.
+
 ## Run locally
 
 ```bash
