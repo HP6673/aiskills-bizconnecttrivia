@@ -1,22 +1,8 @@
-# AI Trivia Challenge · AI-Skills.work
+# Can you beat the bot? · AI-Skills.work
 
-A mobile-first, 5-question AI trivia quiz with AI-Skills.work branding.
+A mobile-first game with 5 mini demos of everyday business tasks that AI can automate. Live at https://hp6673.github.io/aiskills-bizconnecttrivia/.
 
-Every game has the same mix, in random order:
-
-| Category | Per game | Pool |
-| --- | --- | --- |
-| AI at the Movies (hard) | 1 | 12 |
-| AI Brands | 2 | 16 |
-| What AI Can Do | 2 | 14 |
-
-Each category rotates like a shuffled deck: on a given device, every question in a category is shown once before any repeat, and nothing repeats in back-to-back games. Answer order is shuffled every time. To change the mix, edit `ROUND_MIX` at the top of `app.js`.
-
-It's a static site with no build step: `index.html`, `styles.css`, `app.js` and `questions.js`, plus `assets/` (logo, favicon, brand font, share image).
-
-## "Can you beat the bot?" demos (`/1/`)
-
-A second, separate experience lives in `1/` and is served at https://hp6673.github.io/aiskills-bizconnecttrivia/1/. It's 5 mini games showing everyday business tasks AI can automate. In each one you do the task yourself against a clock, tap the AI button, watch a 2-3 second "AI is on it" spinner, and then see the AI's result:
+In each task you do the work yourself against a clock, tap the AI button, watch a 2-3 second "AI is on it" spinner, and then see the AI's result:
 
 | Task | You do | AI shows |
 | --- | --- | --- |
@@ -26,9 +12,40 @@ A second, separate experience lives in `1/` and is served at https://hp6673.gith
 | Meeting Mayhem | List the to-dos from a team chat | A recap, owners and due dates, and which to-dos you caught |
 | Post It, Now! | Write an Instagram caption | A caption with swappable opening lines |
 
-Each task ends with a You vs. AI scoreboard and a badge. After all 5, a report card estimates how much time these tasks take in a typical week at your pace.
+Each task ends with a You vs. AI scoreboard and a badge. After all 5, a report card estimates how much time these tasks take in a typical week at your pace. Progress is saved on the device.
 
-The AI results are pre-written, so nothing is sent anywhere and it works offline. To change the wording, scenarios or AI answers, edit `1/demos.js`. The page logic is in `1/app.js` and the styles in `1/styles.css`. It uses the shared files in `assets/` through `../assets/`. To move it to the site root later, move the 4 files up a level and change `../assets/` to `assets/` in `index.html`, `styles.css` and `app.js`.
+The AI results are pre-written, so nothing is sent anywhere and it works offline. It's a static site with no build step:
+
+- `index.html`: the page and its link-preview tags
+- `demos.js`: the 5 scenarios, their wording and the AI answers (edit this to change content)
+- `app.js`: game logic, timers and screens
+- `share.js`: the share panel and the images, GIF and video it makes
+- `styles.css`: all styles
+- `assets/`: logo, favicon, brand font and the link-preview image (`og.png`)
+
+The old trivia quiz has been removed. Old `/1/` links redirect to the root.
+
+## Sharing
+
+The report card has a share panel, and "Challenge a friend" on the home screen and "Share" on each badge open the same panel as a sheet. Everything is drawn in the browser, so it works offline and no server is needed. Once a player has finished a task, it shows their own score: how many tasks they did and how many times faster AI was. Before that, it shows a general invitation.
+
+| Format | File | Made for |
+| --- | --- | --- |
+| Post | 1080×1080 PNG | Feeds, group chats, LinkedIn |
+| Story | 1080×1920 PNG | Instagram, Facebook and WhatsApp Stories |
+| Reel | 8-second 720×1280 video with a count-up animation | Instagram Reels, TikTok, YouTube Shorts |
+| GIF | 400×400 looping GIF | iMessage, Slack, X, Discord |
+
+On phones, **Share** opens the phone's share sheet with the file attached, ready to pick an app. Where that isn't supported (most desktop browsers), the file downloads instead, and for Post and GIF the caption and link are copied too.
+
+Below the formats are one-tap link buttons: WhatsApp, Messages, Instagram, TikTok, X, Facebook, LinkedIn, Threads, Telegram, Email and Copy link. Each link carries `?ref=<platform>`, so you can see in analytics where visits came from.
+
+Instagram and TikTok have no web link for posting, so their buttons make the Story image (Instagram) or the Reel (TikTok) and open the share sheet. The link is copied too, so it can go in a link sticker or caption.
+
+Good to know:
+
+- The Reel is recorded live in the browser, so it takes about 8 seconds. Recent Safari and Chrome make MP4. Older browsers make WebM, which a few apps won't accept. The Reel tab is hidden on browsers that can't record video.
+- Apps cache link previews. After changing `assets/og.png`, raise the `?v=` number on the `og:image` and `twitter:image` tags in `index.html` so apps fetch the new one.
 
 ## Run locally
 
@@ -38,26 +55,22 @@ python3 -m http.server 8000
 
 Then open http://localhost:8000.
 
-## Edit questions
+## QR code and sign
 
-In `questions.js`, each question has a `cat` (which must match a category in `ROUND_MIX`), and the first item in its `a` array is the correct answer. Add `hard: true` to show the 🔥 Hard badge.
-
-## QR code
-
-The `qr/` folder links to https://hp6673.github.io/aiskills-bizconnecttrivia/:
+The `qr/` folder links to https://hp6673.github.io/aiskills-bizconnecttrivia/, so codes that were already printed open the game:
 
 - `quiz-qr.png`: 1960px PNG with the AI-Skills mark in the center, for screens, slides and social posts.
 - `quiz-qr.svg`: plain vector version for printers (scales to any size).
-- `quiz-qr-sign-letter.pdf` / `.png`: print-ready 8.5×11 in sign that says "Scan to play".
+- `quiz-qr-sign-letter.pdf` / `.png`: print-ready 8.5×11 in "Can you beat the bot?" sign that says "Scan to play".
 
 The code uses high error correction, so the center logo doesn't affect scanning. Print it at least 2 cm (about 1 in) wide. Bigger is better for signs people scan from a distance.
 
-## Question bank PDF
+## Rebuild the link preview and sign
 
-`docs/ai-trivia-question-bank.pdf` lists all questions by category, with the correct answers highlighted, fun facts and an answer key. It's handy for reviewing questions or running the quiz out loud.
-
-It's generated from `questions.js`. After you edit questions, rebuild it (needs Node and Playwright):
+`assets/og.png` and the sign are made by one script (needs Node and Playwright):
 
 ```bash
-node tools/build-question-bank.js
+node tools/build-share-assets.js
 ```
+
+Change the wording in the HTML templates at the top of `tools/build-share-assets.js`. The script stops with an error if the sign's content would overlap its footer.
